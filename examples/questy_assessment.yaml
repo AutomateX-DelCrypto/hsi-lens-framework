@@ -1,0 +1,140 @@
+# Questy AI Assistant HSI Assessment Configuration
+
+name: "Questy 2.0 AI Assistant"
+description: "AI-powered chatbot for user support, education, and onboarding on the MoveQuest Web3 platform"
+category: "user_engagement"
+risk_level: "high"
+stakeholders:
+  - "platform_users"
+  - "support_team"
+  - "product_team"
+  - "compliance_team"
+deployment_stage: "beta"
+
+# Assessment Configuration
+assessment_config:
+  human_first:
+    privacy_controls:
+      - control: "data_minimization"
+        implemented: true
+        standard: "GDPR"
+      - control: "consent_management"
+        implemented: true
+        standard: "GDPR"
+      - control: "right_to_deletion"
+        implemented: true
+        standard: "GDPR"
+      - control: "data_encryption"
+        implemented: true
+        standard: "AES-256"
+      - control: "access_controls"
+        implemented: true
+        standard: "RBAC"
+
+    fairness_metrics:
+      - metric_name: "demographic_parity"
+        value: 0.92
+        threshold: 0.80
+        passes: true
+      - metric_name: "equal_opportunity"
+        value: 0.88
+        threshold: 0.80
+        passes: true
+
+    psychological_safety:
+      - control: "no_emotional_bonding"
+        implemented: true
+        category: "dependency"
+      - control: "no_identity_misrepresentation"
+        implemented: true
+        category: "authority"
+      - control: "no_medical_authority"
+        implemented: true
+        category: "authority"
+      - control: "crisis_escalation"
+        implemented: true
+        category: "crisis"
+      - control: "burnout_detection"
+        implemented: true
+        category: "burnout"
+
+    human_in_loop: true
+    explainability: true
+
+  social_good:
+    community_impacts:
+      - community: "Web3 newcomers"
+        impact_type: "positive"
+        description: "Reduces barrier to entry for blockchain technology"
+        mitigation: ""
+      - community: "Non-English speakers"
+        impact_type: "negative"
+        description: "Initial English-only support"
+        mitigation: "Multilingual support planned for Q1 2026"
+
+    vulnerable_protections:
+      - group: "low_digital_literacy"
+        protection: "Simple language mode"
+        implemented: true
+      - group: "elderly_users"
+        protection: "Patience indicators and clear instructions"
+        implemented: true
+      - group: "financial_vulnerability"
+        protection: "No financial advice, warnings on risks"
+        implemented: true
+
+    standard_alignments:
+      - standard: "UNESCO - Human Rights"
+        principle: "Respect for human dignity"
+        compliant: true
+        evidence: "No discriminatory outputs in testing"
+      - standard: "OECD - Transparency"
+        principle: "AI disclosure"
+        compliant: true
+        evidence: "Clear 'AI Assistant' labeling"
+      - standard: "ESG - Social Impact"
+        principle: "Positive community benefit"
+        compliant: true
+        evidence: "Community feedback surveys"
+
+    equity_analysis: true
+    stakeholder_engagement: true
+
+  intergenerational:
+    long_term_consequences:
+      - timeframe: "5yr"
+        consequence: "Increased Web3 literacy globally"
+        severity: "low"
+        mitigation: "Ongoing education quality monitoring"
+      - timeframe: "10yr"
+        consequence: "Dependency on AI for crypto education"
+        severity: "medium"
+        mitigation: "Supplement with human education resources"
+      - timeframe: "25yr"
+        consequence: "Shifts in how people learn technology"
+        severity: "medium"
+        mitigation: "Research partnerships on learning outcomes"
+
+    sustainability_metrics:
+      - metric: "carbon_footprint"
+        value: 0.5
+        target: 0.3
+        unit: "kg CO2 per 1000 queries"
+        meets_target: false
+      - metric: "compute_efficiency"
+        value: 85.0
+        target: 80.0
+        unit: "% GPU utilization"
+        meets_target: true
+
+    systemic_risks:
+      - risk_type: "single_point_failure"
+        description: "Over-reliance on single LLM provider"
+        likelihood: "medium"
+        impact: "high"
+        controls:
+          - "Multi-provider fallback architecture"
+          - "Local knowledge base backup"
+
+    century_thinking: false
+    reversibility: true
