@@ -30,7 +30,7 @@ pip install hsi-lens
 ### From Source
 
 ```bash
-git clone https://github.com/movequest/hsi-lens-framework.git
+git clone https://github.com/AutomateX-DelCrypto/hsi-lens-framework.git
 cd hsi-lens-framework
 pip install -e .
 ```
@@ -199,15 +199,15 @@ If you use the HSI-Lens Framework in your research or organization, please cite:
   title = {HSI-Lens Framework: Responsible AI Leadership},
   author = {Crawford, Del and Moren, Pamela},
   year = {2025},
-  url = {https://github.com/movequest/hsi-lens-framework}
+  url = {https://github.com/AutomateX-DelCrypto/hsi-lens-framework}
 }
 ```
 
 ## Support
 
 - **Documentation**: [https://hsi-lens.readthedocs.io](https://hsi-lens.readthedocs.io)
-- **Issues**: [GitHub Issues](https://github.com/movequest/hsi-lens-framework/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/movequest/hsi-lens-framework/discussions)
+- **Issues**: [GitHub Issues](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/discussions)
 
 ## Acknowledgments
 

@@ -10,8 +10,8 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "Apache-2.0"}
 authors = [
-    {name = "Del Crawford", email = "del@movequest.io"},
-    {name = "Pamela Moren", email = "pamela@movequest.io"}
+    {name = "Del Crawford", email = "contact@xautomatex.com"},
+    {name = "Pamela Moren", email = "contact@xautomatex.com"}
 ]
 keywords = [
     "ai", "responsible-ai", "ai-governance", "ai-ethics",
@@ -57,10 +57,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/movequest/hsi-lens-framework"
+Homepage = "https://github.com/AutomateX-DelCrypto/hsi-lens-framework"
 Documentation = "https://hsi-lens.readthedocs.io"
-Repository = "https://github.com/movequest/hsi-lens-framework"
-"Bug Tracker" = "https://github.com/movequest/hsi-lens-framework/issues"
+Repository = "https://github.com/AutomateX-DelCrypto/hsi-lens-framework"
+"Bug Tracker" = "https://github.com/AutomateX-DelCrypto/hsi-lens-framework/issues"
 
 [project.scripts]
 hsi = "hsi_lens.cli.main:cli"

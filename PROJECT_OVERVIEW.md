@@ -197,8 +197,8 @@ git commit -m "Initial release: HSI-Lens Framework v0.1.0
 - Examples and comprehensive test suite
 - Standards alignment: NIST, ISO, UNESCO, OECD, SAIF, ESG"
 
-# Add remote (replace with your GitHub repo URL)
-git remote add origin https://github.com/movequest/hsi-lens-framework.git
+# Add remote
+git remote add origin https://github.com/AutomateX-DelCrypto/hsi-lens-framework.git
 
 # Push to GitHub
 git branch -M main
@@ -277,15 +277,15 @@ Apache License 2.0 - See [LICENSE](LICENSE)
   title = {HSI-Lens Framework: Responsible AI Leadership},
   author = {Crawford, Del and Moren, Pamela},
   year = {2025},
-  url = {https://github.com/movequest/hsi-lens-framework}
+  url = {https://github.com/AutomateX-DelCrypto/hsi-lens-framework}
 }
 ```
 
 ## Contact
 
-- **Issues**: https://github.com/movequest/hsi-lens-framework/issues
-- **Discussions**: https://github.com/movequest/hsi-lens-framework/discussions
-- **Email**: del@movequest.io
+- **Issues**: https://github.com/AutomateX-DelCrypto/hsi-lens-framework/issues
+- **Discussions**: https://github.com/AutomateX-DelCrypto/hsi-lens-framework/discussions
+- **Email**: contact@xautomatex.com
 
 ---
 

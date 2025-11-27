@@ -150,7 +150,7 @@ All contributions should align with HSI principles:
 
 ## Questions?
 
-- Open a [GitHub Discussion](https://github.com/movequest/hsi-lens-framework/discussions)
+- Open a [GitHub Discussion](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/discussions)
 - Check the [Documentation](https://hsi-lens.readthedocs.io)
 
 ## License
