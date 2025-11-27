@@ -117,10 +117,9 @@ assessment_config:
 
 ## Next Steps
 
-- Read the [HSI Assessment Guide](hsi-assessment.md)
 - Explore [Examples](../examples/)
-- Review [LEAD Framework Guide](lead-framework.md)
-- Check [API Reference](api-reference.md)
+- Read the [Installation Guide](installation.md)
+- Check the main [README](../README.md)
 
 ## Common Patterns
 
@@ -185,6 +184,6 @@ framework.report_incident(incident)
 
 ## Support
 
-- [Documentation](https://hsi-lens.readthedocs.io)
-- [GitHub Issues](https://github.com/movequest/hsi-lens-framework/issues)
-- [Discussions](https://github.com/movequest/hsi-lens-framework/discussions)
+- [Documentation](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/tree/main/docs)
+- [GitHub Issues](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/issues)
+- [Discussions](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/discussions)

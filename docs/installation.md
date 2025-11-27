@@ -171,4 +171,4 @@ pip uninstall hsi-lens
 
 - Follow the [Quick Start Guide](quickstart.md)
 - Run the [Examples](../examples/)
-- Read the [API Documentation](api-reference.md)
+- Read the main [README](../README.md)

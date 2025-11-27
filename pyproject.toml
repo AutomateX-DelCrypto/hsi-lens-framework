@@ -58,7 +58,7 @@ docs = [
 
 [project.urls]
 Homepage = "https://github.com/AutomateX-DelCrypto/hsi-lens-framework"
-Documentation = "https://hsi-lens.readthedocs.io"
+Documentation = "https://github.com/AutomateX-DelCrypto/hsi-lens-framework/tree/main/docs"
 Repository = "https://github.com/AutomateX-DelCrypto/hsi-lens-framework"
 "Bug Tracker" = "https://github.com/AutomateX-DelCrypto/hsi-lens-framework/issues"
 

@@ -173,13 +173,10 @@ hsi-lens-framework/
 
 ## Documentation
 
-Full documentation available at: [https://hsi-lens.readthedocs.io](https://hsi-lens.readthedocs.io)
+Full documentation available in the [docs folder](docs/)
 
-- [Getting Started Guide](docs/getting-started.md)
-- [API Reference](docs/api-reference.md)
-- [HSI Assessment Guide](docs/hsi-assessment.md)
-- [LEAD Framework Guide](docs/lead-framework.md)
-- [Governance Playbook](docs/governance.md)
+- [Quick Start Guide](docs/quickstart.md)
+- [Installation Guide](docs/installation.md)
 - [Examples](examples/)
 
 ## Contributing
@@ -205,7 +202,7 @@ If you use the HSI-Lens Framework in your research or organization, please cite:
 
 ## Support
 
-- **Documentation**: [https://hsi-lens.readthedocs.io](https://hsi-lens.readthedocs.io)
+- **Documentation**: [GitHub Docs](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/tree/main/docs)
 - **Issues**: [GitHub Issues](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/AutomateX-DelCrypto/hsi-lens-framework/discussions)
 
