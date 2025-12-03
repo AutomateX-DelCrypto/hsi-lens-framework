@@ -23,7 +23,7 @@ Clone and install from GitHub:
 
 ```bash
 # Clone repository
-git clone https://github.com/movequest/hsi-lens-framework.git
+git clone https://github.com/AutomateX-DelCrypto/hsi-lens-framework.git
 cd hsi-lens-framework
 
 # Install in standard mode
