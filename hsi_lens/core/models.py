@@ -72,18 +72,29 @@ class AISystem(BaseModel):
 
 class HSIScore(BaseModel):
     """
-    HSI Lens evaluation scores.
+    Complete HSI Lens + LEAD Framework evaluation scores.
 
     Attributes:
         human_first: Human-First pillar score (0-100)
         social_good: Social Good pillar score (0-100)
         intergenerational: Intergenerational Impact pillar score (0-100)
-        overall: Overall weighted HSI score
+        leadership: Leadership pillar score (0-100, optional)
+        ethics: Ethics pillar score (0-100, optional)
+        strategy: AI Strategy pillar score (0-100, optional)
+        design: Design with Inclusivity pillar score (0-100, optional)
+        overall: Overall weighted score (HSI only, or HSI+LEAD if provided)
     """
     human_first: float = Field(..., ge=0, le=100, description="Human-First score")
     social_good: float = Field(..., ge=0, le=100, description="Social Good score")
     intergenerational: float = Field(..., ge=0, le=100, description="Intergenerational score")
-    overall: float = Field(..., ge=0, le=100, description="Overall HSI score")
+
+    # LEAD Framework pillars (optional for backward compatibility)
+    leadership: Optional[float] = Field(None, ge=0, le=100, description="Leadership score")
+    ethics: Optional[float] = Field(None, ge=0, le=100, description="Ethics score")
+    strategy: Optional[float] = Field(None, ge=0, le=100, description="AI Strategy score")
+    design: Optional[float] = Field(None, ge=0, le=100, description="Design with Inclusivity score")
+
+    overall: float = Field(..., ge=0, le=100, description="Overall score")
 
     @classmethod
     def calculate_overall(
@@ -91,6 +102,10 @@ class HSIScore(BaseModel):
         human_first: float,
         social_good: float,
         intergenerational: float,
+        leadership: Optional[float] = None,
+        ethics: Optional[float] = None,
+        strategy: Optional[float] = None,
+        design: Optional[float] = None,
         weights: Optional[Dict[str, float]] = None
     ) -> float:
         """
@@ -100,23 +115,56 @@ class HSIScore(BaseModel):
             human_first: Human-First pillar score
             social_good: Social Good pillar score
             intergenerational: Intergenerational pillar score
+            leadership: Leadership pillar score (optional)
+            ethics: Ethics pillar score (optional)
+            strategy: AI Strategy pillar score (optional)
+            design: Design with Inclusivity pillar score (optional)
             weights: Optional custom weights (default: equal weighting)
 
         Returns:
             Weighted overall score
         """
-        if weights is None:
-            weights = {
-                "human_first": 0.40,  # Slightly higher weight on human protection
-                "social_good": 0.35,
-                "intergenerational": 0.25
-            }
+        # Determine if we're using LEAD framework
+        lead_pillars = [leadership, ethics, strategy, design]
+        using_lead = any(score is not None for score in lead_pillars)
 
-        overall = (
-            human_first * weights.get("human_first", 0.33) +
-            social_good * weights.get("social_good", 0.33) +
-            intergenerational * weights.get("intergenerational", 0.33)
-        )
+        if not using_lead:
+            # HSI-only scoring (backward compatibility)
+            if weights is None:
+                weights = {
+                    "human_first": 0.40,  # Slightly higher weight on human protection
+                    "social_good": 0.35,
+                    "intergenerational": 0.25
+                }
+
+            overall = (
+                human_first * weights.get("human_first", 0.33) +
+                social_good * weights.get("social_good", 0.33) +
+                intergenerational * weights.get("intergenerational", 0.33)
+            )
+        else:
+            # Complete LEAD + HSI scoring (7 pillars)
+            if weights is None:
+                # Equal weight across all 7 pillars
+                weights = {
+                    "human_first": 1/7,
+                    "social_good": 1/7,
+                    "intergenerational": 1/7,
+                    "leadership": 1/7,
+                    "ethics": 1/7,
+                    "strategy": 1/7,
+                    "design": 1/7
+                }
+
+            overall = (
+                human_first * weights.get("human_first", 1/7) +
+                social_good * weights.get("social_good", 1/7) +
+                intergenerational * weights.get("intergenerational", 1/7) +
+                (leadership or 0) * weights.get("leadership", 1/7) +
+                (ethics or 0) * weights.get("ethics", 1/7) +
+                (strategy or 0) * weights.get("strategy", 1/7) +
+                (design or 0) * weights.get("design", 1/7)
+            )
 
         return round(overall, 2)
 
@@ -135,22 +183,25 @@ class AssessmentResult(BaseModel):
 
     Attributes:
         system: The evaluated AI system
-        scores: HSI Lens scores
+        scores: Complete HSI + LEAD scores
         status: Overall assessment status
         issues: List of identified issues
         recommendations: List of recommendations
         timestamp: Assessment completion time
         assessor: Person or system conducting assessment
-        metadata: Additional assessment data
+        metadata: Additional assessment data including LEAD assessment details
     """
     system: AISystem = Field(..., description="Evaluated system")
-    scores: HSIScore = Field(..., description="HSI scores")
+    scores: HSIScore = Field(..., description="HSI + LEAD scores")
     status: AssessmentStatus = Field(..., description="Assessment status")
     issues: List[str] = Field(default_factory=list, description="Identified issues")
     recommendations: List[str] = Field(default_factory=list, description="Recommendations")
     timestamp: datetime = Field(default_factory=datetime.now, description="Assessment time")
     assessor: str = Field(default="HSI Framework", description="Assessor name")
     metadata: Dict[str, Any] = Field(default_factory=dict, description="Additional metadata")
+
+    # LEAD Framework assessment results (stored in metadata for extensibility)
+    # Access via: result.metadata['leadership_assessment'], etc.
 
     def passes(self) -> bool:
         """Check if assessment passes requirements."""
@@ -161,8 +212,8 @@ class AssessmentResult(BaseModel):
         return self.system.risk_level in [RiskLevel.CRITICAL, RiskLevel.HIGH]
 
     def get_summary(self) -> Dict[str, Any]:
-        """Get assessment summary."""
-        return {
+        """Get assessment summary including LEAD scores if available."""
+        summary = {
             "system_name": self.system.name,
             "risk_level": self.system.risk_level.value,
             "status": self.status.value,
@@ -174,6 +225,27 @@ class AssessmentResult(BaseModel):
             "recommendations_count": len(self.recommendations),
             "timestamp": self.timestamp.isoformat()
         }
+
+        # Add LEAD scores if present
+        if self.scores.leadership is not None:
+            summary["leadership_score"] = self.scores.leadership
+        if self.scores.ethics is not None:
+            summary["ethics_score"] = self.scores.ethics
+        if self.scores.strategy is not None:
+            summary["strategy_score"] = self.scores.strategy
+        if self.scores.design is not None:
+            summary["design_score"] = self.scores.design
+
+        return summary
+
+    def has_lead_assessment(self) -> bool:
+        """Check if LEAD framework assessment was performed."""
+        return any([
+            self.scores.leadership is not None,
+            self.scores.ethics is not None,
+            self.scores.strategy is not None,
+            self.scores.design is not None
+        ])
 
 
 class GovernanceRecord(BaseModel):
