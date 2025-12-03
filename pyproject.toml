@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hsi-lens"
-version = "0.1.0"
+version = "0.5.0"
 description = "HSI-Lens Framework: Responsible AI Leadership through Human-First, Social Good, and Intergenerational Impact"
 readme = "README.md"
 requires-python = ">=3.8"
